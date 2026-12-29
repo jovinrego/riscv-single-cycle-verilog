@@ -34,7 +34,7 @@ topTB
 
 ## Testbenches
 
-- [Original testbench](tb/original/topTB.v) drives the clock and active-low reset for waveform inspection. Reset is released on a rising edge, so the first active cycle can vary by simulator.
+- [Original testbench](tb/original/topTB.v) drives the clock and active-low reset for waveform inspection.
 - [Self-checking testbench](tb/topTB.v) releases reset on a falling edge and verifies the two register writes.
 
 Both files define `topTB`. Compile only one at a time. To run the original, replace `tb/topTB.v` with `tb/original/topTB.v` in the commands below or select only the original file as the Vivado simulation source.
@@ -59,11 +59,3 @@ vvp sim.vvp
 The testbench releases reset on a falling edge and checks both writes after they settle. A successful run prints `PASS: AND x8 = 4, OR x23 = 5`.
 
 In the Vivado GUI, add all 12 files in `rtl/` as design sources, `memfile.mem` as a memory initialization file and `tb/topTB.v` as a simulation source. Each module is compiled once. The two multiplexers share a single module definition.
-
-## Scope and limitations
-
-- The ALU implements addition, subtraction, AND, OR and a sign-based less-than comparison. Signed overflow can affect the comparison.
-- The load and store paths index data memory directly with the ALU result. Register x0 is writable.
-- The decoder recognizes branches, but the program counter always advances by four.
-- Only two instruction words are initialized. Later cycles can show unknown values. The alternate files in `examples/` are archived inputs and are not loaded by default.
-
