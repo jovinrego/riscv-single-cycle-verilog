@@ -1,3 +1,4 @@
+`timescale 1ns/1ps
 module ALU(A,B,Result,ALUControl,OVF,Carry,Zero,Negative);
 
 

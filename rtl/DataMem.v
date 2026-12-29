@@ -1,4 +1,4 @@
-
+`timescale 1ns/1ps
 module DataMem(clk,rst,WE,WD,A,RD);
 
     input clk,rst,WE;

@@ -1,5 +1,4 @@
-
-
+`timescale 1ns/1ps
 module InstrMem(rst,A,RD);
 
   input rst;

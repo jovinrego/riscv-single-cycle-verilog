@@ -1,4 +1,4 @@
-
+`timescale 1ns/1ps
 module AluDec(ALUOp,funct3,funct7,op,ALUControl);
 
     input [1:0]ALUOp;
@@ -16,4 +16,3 @@ assign ALUControl = (ALUOp == 2'b00) ? 3'b000 :
                                                                   3'b000 ;
 
 endmodule
-

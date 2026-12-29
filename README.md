@@ -11,23 +11,52 @@ The register file initializes x5 to 5 and x6 to 4. The default program in `memfi
 | 0x00 | 0062F433 | AND x8, x5, x6 | x8 = 4 |
 | 0x04 | 0062EBB3 | OR x23, x5, x6 | x23 = 5 |
 
+## Module hierarchy
+
+Each line gives the instance name followed by its module type. Use `TopMod` for synthesis and `topTB` for simulation.
+
+```text
+topTB
+└── Top (TopMod)
+    ├── PC (PCMod)
+    ├── PC_Adder (Adder)
+    ├── Instruction_Memory (InstrMem)
+    ├── Register_File (RegFile)
+    ├── Sign_Extend (Extend)
+    ├── Mux_Register_to_ALU (mux)
+    ├── ALU (ALU)
+    ├── Control_Unit_Top (controlUnit)
+    │   ├── Main_Decoder (MainDec)
+    │   └── ALU_Decoder (AluDec)
+    ├── Data_Memory (DataMem)
+    └── Mux_DataMemory_to_Register (mux)
+```
+
 ## Simulation
 
-Run these commands from the repository root with Icarus Verilog installed.
+From the repository root, run the following commands in a Vivado command prompt.
 
 ```sh
-iverilog -g2012 -I rtl -s topTB -o sim.vvp rtl/TopMod.v tb/topTB.v
+xvlog -f rtl.f tb/topTB.v
+xelab topTB -s cpu
+xsim cpu -runall
+```
+
+With Icarus Verilog, use the same source list.
+
+```sh
+iverilog -g2012 -s topTB -o sim.vvp -f rtl.f tb/topTB.v
 vvp sim.vvp
 ```
 
-TopMod includes its dependencies, so compiling every RTL file separately can cause duplicate module definitions. Keep the working directory at the repository root so the simulator can find the memory file. The original testbench supplies a clock and active-low reset, then exits without printing or checking results.
+The testbench releases reset on a falling edge and checks both writes after they settle. A successful run prints `PASS: AND x8 = 4, OR x23 = 5`.
 
-For Vivado simulation, use `rtl/TopMod.v` as the design entry point, add `rtl` to the include path, add `memfile.mem` as a memory initialization file and select `tb/topTB.v` as the simulation source. Inspect `Top.PC_Top`, `Top.RD_Instr`, `Top.Result` and `Top.Register_File.Register` in the waveform viewer.
+In the Vivado GUI, add all 12 files in `rtl/` as design sources, `memfile.mem` as a memory initialization file and `tb/topTB.v` as a simulation source. Each module is compiled once. The two multiplexers share a single module definition.
 
 ## Scope and limitations
 
 - The ALU implements addition, subtraction, AND, OR and a sign-based less-than comparison. Signed overflow can affect the comparison.
 - The load and store paths index data memory directly with the ALU result. Register x0 is writable.
 - The decoder recognizes branches, but the program counter always advances by four.
-- Reset release coincides with a rising clock edge in the original testbench. The first active cycle can vary by simulator.
 - Only two instruction words are initialized. Later cycles can show unknown values. The alternate files in `examples/` are archived inputs and are not loaded by default.
+

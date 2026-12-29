@@ -1,4 +1,4 @@
-
+`timescale 1ns/1ps
 module Extend(In,ImmSrc,Imm_Ext);
 
     input [31:0]In;

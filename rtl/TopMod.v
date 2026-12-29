@@ -1,13 +1,4 @@
-`include "PCMod.v"
-`include "InstrMem.v"
-`include "RegFile.v"
-`include "Extend.v"
-`include "ALU.v"
-`include "controlUnit.v"
-`include "DataMem.v"
-`include "Adder.v"
-`include "mux.v"
-
+`timescale 1ns/1ps
 module TopMod(clk,rst, led);
 
     input clk,rst;

@@ -1,6 +1,4 @@
-`include "AluDec.v"
-`include "MainDec.v"
-
+`timescale 1ns/1ps
 module controlUnit(Op,RegWrite,ImmSrc,ALUSrc,MemWrite,ResultSrc,Branch,funct3,funct7,ALUControl);
 
     input [6:0]Op,funct7;

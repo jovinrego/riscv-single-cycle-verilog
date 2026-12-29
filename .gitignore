@@ -10,3 +10,6 @@
 *.wdb
 *.vvp
 *.vcd
+xsim.dir/
+xsim*.ini
+*.pb

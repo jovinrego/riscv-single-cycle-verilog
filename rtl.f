@@ -1,0 +1,12 @@
+rtl/Adder.v
+rtl/ALU.v
+rtl/AluDec.v
+rtl/controlUnit.v
+rtl/DataMem.v
+rtl/Extend.v
+rtl/InstrMem.v
+rtl/MainDec.v
+rtl/mux.v
+rtl/PCMod.v
+rtl/RegFile.v
+rtl/TopMod.v
