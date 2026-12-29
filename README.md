@@ -32,6 +32,13 @@ topTB
     └── Mux_DataMemory_to_Register (mux)
 ```
 
+## Testbenches
+
+- [Original testbench](tb/original/topTB.v) drives the clock and active-low reset for waveform inspection. Reset is released on a rising edge, so the first active cycle can vary by simulator.
+- [Self-checking testbench](tb/topTB.v) releases reset on a falling edge and verifies the two register writes.
+
+Both files define `topTB`. Compile only one at a time. To run the original, replace `tb/topTB.v` with `tb/original/topTB.v` in the commands below or select only the original file as the Vivado simulation source.
+
 ## Simulation
 
 From the repository root, run the following commands in a Vivado command prompt.
